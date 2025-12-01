@@ -32,10 +32,10 @@ export async function renderFavoritesSection(userId, container) {
     favorites.some((f) => f.id === match.id)
   );
 
-  container.innerHTML = "<h3>⭐ Mes événements favoris</h3>";
+  container.textContents = "<h3>⭐ Mes événements favoris</h3>";
 
   if (favoriteMatches.length === 0) {
-    container.innerHTML += "<p>Aucun événement favori pour le moment.</p>";
+    container.textContents += "<p>Aucun événement favori pour le moment.</p>";
     return;
   }
 
@@ -45,7 +45,7 @@ export async function renderFavoritesSection(userId, container) {
   for (const match of favoriteMatches) {
     const item = document.createElement("li");
     item.className = "favorite-item";
-    item.innerHTML = `<strong>${match.title}</strong><br>🗓️ ${match.date} – 👥 ${match.players.length} joueurs`;
+    item.textContents = `<strong>${match.title}</strong><br>🗓️ ${match.date} – 👥 ${match.players.length} joueurs`;
 
     // Retirer
     const removeBtn = document.createElement("button");

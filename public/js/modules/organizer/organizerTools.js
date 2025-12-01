@@ -8,7 +8,7 @@ export async function initOrganizerTools() {
 /* ------------------ INSCRIPTIONS ------------------ */
 async function initOrganizerInscriptions() {
   const tbody = document.getElementById("inscription-rows");
-  tbody.innerHTML = "";
+  tbody.textContent = "";
 
   try {
     const res = await fetch("/api/organizer/inscriptions.php");
@@ -16,7 +16,7 @@ async function initOrganizerInscriptions() {
 
     for (const insc of inscriptions) {
       const tr = document.createElement("tr");
-      tr.innerHTML = `
+      tr.textContent = `
         <td>${insc.joueur}</td>
         <td>${insc.event}</td>
         <td>
@@ -82,7 +82,7 @@ async function updateInscription(id, status) {
 async function initOrganizerEvents() {
   const tbody = document.getElementById("event-rows");
   const form = document.getElementById("event-form-organizer");
-  tbody.innerHTML = "";
+  tbody.textContent = "";
 
   try {
     const res = await fetch("/api/organizer/events.php");
@@ -94,7 +94,7 @@ async function initOrganizerEvents() {
       const diffMinutes = (startTime - now) / (1000 * 60);
 
       const tr = document.createElement("tr");
-      tr.innerHTML = `
+      tr.textContent = `
         <td>${ev.title}</td>
         <td>${ev.start}</td>
         <td>${ev.status}</td>

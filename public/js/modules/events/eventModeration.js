@@ -17,7 +17,7 @@ export async function initEventModeration(role, statut = "en attente") {
 
   const events = data.events;
   updateCounters(events);
-  container.innerHTML = "";
+  container.textContent = "";
 
   for (const ev of events) {
     if (ev.statut !== statut) continue;
@@ -31,7 +31,7 @@ export async function initEventModeration(role, statut = "en attente") {
         }</strong> le ${formatDate(ev.derniere_modification)}</p>`
       : "";
 
-    card.innerHTML = `
+    card.textContent = `
       <h4>${ev.nom} (${ev.jeu})</h4>
       <p><strong>Date :</strong> ${ev.date}</p>
       <p>${ev.description}</p>

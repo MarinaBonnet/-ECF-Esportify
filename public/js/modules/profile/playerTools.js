@@ -79,7 +79,7 @@ async function loadMyInscriptions() {
   const tbody = document.getElementById("my-inscriptions");
   if (!tbody) return;
 
-  tbody.innerHTML = "";
+  tbody.textContent = "";
   const res = await fetch("/api/player/inscriptions.php");
   const inscriptions = await res.json();
 
@@ -96,7 +96,7 @@ async function loadMyInscriptions() {
       statusLabel = "⏳ En attente";
     }
 
-    tr.innerHTML = `
+    tr.textContent = `
     <td>${insc.event}</td>
     <td>${insc.start}</td>
     <td>${statusLabel}</td>

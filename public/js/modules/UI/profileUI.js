@@ -10,7 +10,7 @@ export async function renderStats(username) {
   if (!statsSection) return;
 
   const stats = await fetchStats(username);
-  statsSection.innerHTML = ""; // reset
+  statsSection.textContent = ""; // reset
 
   for (const stat of stats) {
     const card = createStatCard(stat);
@@ -23,7 +23,7 @@ export async function renderFavorites(username) {
   if (!favoritesSection) return;
 
   const favorites = await fetchFavorites(username);
-  favoritesSection.innerHTML = ""; // reset
+  favoritesSection.textContent = ""; // reset
 
   for (const fav of favorites) {
     const card = createFavoriteCard(fav);
@@ -37,7 +37,7 @@ export async function renderHistory(username) {
 
   const history = await fetchHistory(username);
   const list = historySection.querySelector(".event-list");
-  list.innerHTML = ""; // reset
+  list.textContents = ""; // reset
 
   for (const ev of history) {
     const card = createHistoryCard(ev);

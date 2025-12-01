@@ -79,11 +79,11 @@ export function initMultiEmailForm() {
     console.log("Emails valides :", emails);
     alert("Message envoyé !");
     form.reset();
-    emailGroup.innerHTML = ""; // Réinitialiser les champs
+    emailGroup.textContent = ""; // Réinitialiser les champs
     emailGroup.appendChild(createEmailField()); // Recréer le champ initial
   });
 
   // Initialiser avec un champ
-  emailGroup.innerHTML = "";
+  emailGroup.textContent = "";
   emailGroup.appendChild(createEmailField());
 }

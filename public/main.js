@@ -79,36 +79,10 @@ function initFavoris(userId) {
 // --- Roles ---
 function initRoleFeatures(role, username) {
   const dashboardTab = document.querySelector("#dashboard");
-
-  // Admin → accès complet
-  if (role === "admin" && dashboardTab) {
-    initStatusManager();
-    initEventModeration(role);
-    if (document.querySelector("#event-form")) initEventForm();
-    if (document.querySelector(".event-actions")) initEventActions();
-    if (document.querySelector("#organizer-tools")) organizerTools(); // admin peut aussi voir
-  }
-
-  // Organisateur → accès aux événements + organizerTools
-  if (role === "organisateur") {
-    initEventModeration(role);
-    if (document.querySelector("#event-form")) initEventForm();
-    if (document.querySelector(".event-actions")) initEventActions();
-    if (document.querySelector("#organizer-tools")) organizerTools(); // ✅ outils organisateur
-  }
-
-  // Joueur → accès uniquement au formulaire de création
-  if (role === "joueur") {
-    initPlayerStats();
-    if (document.querySelector("#event-form")) initEventForm();
-    // ⚠️ pas d’actions, pas de modération, pas d’organizerTools
-  }
-
-  // Visiteur → accès limité (newsletter, inscription, contact)
-  if (role === "visiteur" || !role) {
-    console.log(
-      "ℹ️ Mode visiteur : accès limité (newsletter, inscription, contact)."
-    );
+  if (roleConfig[role]) {
+    roleConfig[role](dashboardTab);
+  } else {
+    roleConfig["visiteur"](); // fallback
   }
 
   // Avatar menu si présent
@@ -117,6 +91,47 @@ function initRoleFeatures(role, username) {
     initAvatarMenu(role);
   }
 }
+
+// Helpers pour éviter les répétitions
+function initEventFormIfExists() {
+  if (document.querySelector("#event-form")) initEventForm();
+}
+
+function initEventActionsIfExists() {
+  if (document.querySelector(".event-actions")) initEventActions();
+}
+
+function organizerToolsIfExists() {
+  if (document.querySelector("#organizer-tools")) organizerTools();
+}
+
+// Configuration des rôles
+const roleConfig = {
+  admin: (dashboardTab) => {
+    if (!dashboardTab) return; // admin doit avoir dashboardTab
+    initStatusManager();
+    initEventModeration("admin");
+    initEventFormIfExists();
+    initEventActionsIfExists();
+    organizerToolsIfExists();
+  },
+  organisateur: () => {
+    initEventModeration("organisateur");
+    initEventFormIfExists();
+    initEventActionsIfExists();
+    organizerToolsIfExists();
+  },
+  joueur: () => {
+    initPlayerStats();
+    initEventFormIfExists();
+    // pas d’actions, pas de modération, pas d’organizerTools
+  },
+  visiteur: () => {
+    console.log(
+      " Mode visiteur : accès limité (newsletter, inscription, contact)."
+    );
+  },
+};
 
 // --- UI global ---
 function initGlobalUI() {

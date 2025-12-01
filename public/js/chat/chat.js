@@ -14,7 +14,7 @@ async function getMessages(event_id) {
   const data = await response.json();
 
   if (data.success) {
-    chatBox.innerHTML = "";
+    chatBox.textContent = "";
 
     for (const msg of data.data) {
       const div = document.createElement("div");
@@ -26,7 +26,7 @@ async function getMessages(event_id) {
         div.classList.add("other");
       }
 
-      div.innerHTML = `
+      div.textContent = `
         <strong>${msg.username}</strong> ${msg.contenu}
         <span class="date">${msg.date_envoi}</span>
       `;

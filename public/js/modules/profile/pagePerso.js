@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const stats = await fetchStats(username);
     const grid = document.querySelector(".stats-grid");
     if (grid) {
-      grid.innerHTML = "";
+      grid.textContent = "";
       // ✅ for...of au lieu de forEach
       for (const stat of stats) {
         const card = createStatCard(stat);
@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const favs = await getFavorites(id);
     const favContainer = document.querySelector("#favoris-container");
     if (favContainer) {
-      favContainer.innerHTML = "";
+      favContainer.textContent = "";
       // ✅ for...of au lieu de forEach
       for (const fav of favs) {
         const card = createFavoriteCard(fav);
@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const history = await fetchHistory(username);
     const historyContainer = document.querySelector("#history-container");
     if (historyContainer) {
-      historyContainer.innerHTML = "";
+      historyContainer.textContent = "";
       // ✅ for...of au lieu de forEach
       for (const ev of history) {
         const card = createHistoryCard(ev);

@@ -11,7 +11,7 @@ export function validateEvent(id, card) {
     .then((data) => {
       if (data.success) {
         card.classList.add("validated");
-        card.querySelector(".actions").innerHTML =
+        card.querySelector(".actions").textContent =
           '<p class="success">✅ Événement validé</p>';
       }
     });
@@ -27,7 +27,7 @@ export function rejectEvent(id, card) {
     .then((data) => {
       if (data.success) {
         card.classList.add("rejected");
-        card.querySelector(".actions").innerHTML =
+        card.querySelector(".actions").textContent =
           '<p class="error">❌ Événement refusé</p>';
       }
     });

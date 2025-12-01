@@ -19,7 +19,7 @@ function renderRoleBadge(role) {
   badge.className = `role-badge role-${role.toLowerCase()}`;
   badge.textContent = role;
 
-  badgeContainer.innerHTML = ""; // reset
+  badgeContainer.textContent = ""; // reset
   badgeContainer.appendChild(badge);
 }
 

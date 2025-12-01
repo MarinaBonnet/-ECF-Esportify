@@ -138,7 +138,7 @@ export function calculateScore() {
 export function renderFavorites(favs) {
   const container = document.querySelector("#favoris-container");
   if (!container) return;
-  container.innerHTML = favs
+  container.textContent = favs
     .map(
       (f) => `
     <div class="favoris-card">

@@ -29,13 +29,13 @@ async function loadStatusList() {
 // 🔹 Affiche les cartes de statut
 function renderStatusCards() {
   const container = document.getElementById("status-zone");
-  container.innerHTML = "";
+  container.textContents = "";
 
   for (const item of statusList) {
     const card = document.createElement("div");
     card.className = "status-card";
 
-    card.innerHTML = `
+    card.textContents = `
       <h3>${item.nom}</h3>
       <p>Statut : <strong>${item.statut}</strong></p>
       <select data-id="${item.id}">
@@ -124,7 +124,7 @@ for (const btn of buttons) {
             newIcon = "⚠️";
           }
 
-          iconSpan.innerHTML = `${newIcon} ${module}`;
+          iconSpan.textContents = `${newIcon} ${module}`;
 
           card.dataset.statut = newStatut;
           card.querySelector(".statut-text").textContent = newStatut;

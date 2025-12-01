@@ -14,7 +14,7 @@ export async function initForms() {
   try {
     const res = await fetch("forms.html");
     const html = await res.text();
-    document.getElementById("global-forms").innerHTML = html;
+    document.getElementById("global-forms").textContent = html;
 
     // Initialisation des modules de formulaire
     initContactModal();

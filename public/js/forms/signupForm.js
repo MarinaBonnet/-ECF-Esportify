@@ -86,7 +86,9 @@ export function initSignupForm() {
 
     // Envoi via fetch vers ton API PHP
     const data = new FormData(form);
-    emails.forEach((email) => data.append("email[]", email));
+    for (const email of emails) {
+      data.append("email[]", email);
+    }
 
     try {
       const res = await fetch("api/forms/signup.php", {

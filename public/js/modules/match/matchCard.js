@@ -9,7 +9,7 @@ export function createMatchCard(match) {
 
   const playersList = match.players.map((p) => `<li>${p}</li>`).join("");
 
-  card.innerHTML = `
+  card.textContent = `
     <img src="${match.image}" alt="Tournoi ${match.title}" class="event-img">
     <div class="event-details">
     <h4>${match.title}</h4>

@@ -21,7 +21,7 @@ export function initPopupJeu({
   }
 
   function renderPopup(event) {
-    popupContent.innerHTML = `
+    popupContent.textContent = `
       <h2>${event.title}</h2>
       <p>${event.description}</p>
       <p><strong>Joueurs :</strong> ${event.players}</p>

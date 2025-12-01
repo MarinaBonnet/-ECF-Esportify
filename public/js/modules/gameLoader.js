@@ -20,13 +20,13 @@ export function loadGame(
   showLoader(loaderId, "Chargement du jeu...");
 
   if (!games[gameId]) {
-    container.innerHTML = `<p>🎮 Jeu inconnu ou non disponible.</p>`;
+    container.textContent = `<p>🎮 Jeu inconnu ou non disponible.</p>`;
     if (titleEl) titleEl.textContent = "Jeu inconnu";
     hideLoader(loaderId);
     return;
   }
 
-  container.innerHTML = "";
+  container.textContent = "";
   if (titleEl) titleEl.textContent = games[gameId].name;
 
   const iframe = document.createElement("iframe");

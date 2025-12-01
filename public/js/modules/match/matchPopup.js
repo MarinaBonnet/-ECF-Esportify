@@ -6,7 +6,7 @@ export async function renderGlobalMatches(category = "", status = "") {
   const container = document.getElementById("global-carousel");
   if (!container) return;
 
-  container.innerHTML = ""; // reset
+  container.textContent = ""; // reset
 
   try {
     const matches = await fetchMatches();
@@ -23,7 +23,7 @@ export async function renderGlobalMatches(category = "", status = "") {
     });
 
     if (filtered.length === 0) {
-      container.innerHTML = "<p class='no-match'>😢 Aucun tournoi trouvé</p>";
+      container.textContent = "<p class='no-match'>😢 Aucun tournoi trouvé</p>";
       return;
     }
 
@@ -32,14 +32,14 @@ export async function renderGlobalMatches(category = "", status = "") {
       card.className = "carousel-card";
 
       // Vue publique (toujours visible)
-      card.innerHTML = `
+      card.textContent = `
         <h3>${match.title}</h3>
         <p>📅 Date : ${formatDate(match.date)}</p>
       `;
 
       // Vue privée (infos supplémentaires si rôle autorisé)
       if (canViewEvents(role)) {
-        card.innerHTML += `
+        card.textContent += `
           <p>👥 Joueurs : ${(match.players || []).length}</p>
           <p>Statut : ${match.status}</p>
         `;
@@ -54,7 +54,7 @@ export async function renderGlobalMatches(category = "", status = "") {
     }
   } catch (err) {
     console.error("Erreur chargement matchs :", err);
-    container.innerHTML = "<p>⚠️ Impossible de charger les tournois</p>";
+    container.textContent = "<p>⚠️ Impossible de charger les tournois</p>";
   }
 }
 
@@ -63,7 +63,7 @@ function renderGlobalPopup(match, role) {
   const popupContent = document.getElementById("popup-content");
 
   // Vue publique
-  popupContent.innerHTML = `
+  popupContent.textContent = `
     <h2>${match.title}</h2>
     <p>📅 Date : ${formatDate(match.date)}</p>
     <img src="${match.image}" alt="${match.title}" />
@@ -71,7 +71,7 @@ function renderGlobalPopup(match, role) {
 
   // Vue privée (infos supplémentaires si rôle autorisé)
   if (canViewEvents(role)) {
-    popupContent.innerHTML += `
+    popupContent.textContent += `
       <p>👥 Joueurs : ${(match.players || []).length}</p>
       <p>Statut : ${match.status}</p>
     `;

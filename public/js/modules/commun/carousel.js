@@ -68,7 +68,7 @@ export function updateCarouselContent(events) {
   const wrapper = document.querySelector("[data-slider-wrapper]");
   if (!wrapper) return;
 
-  wrapper.innerHTML = "";
+  wrapper.textContent = "";
 
   for (const event of events) {
     if (!event.isVisible) continue;
@@ -77,7 +77,7 @@ export function updateCarouselContent(events) {
     article.className = "item-photo";
     article.dataset.id = event.id;
 
-    article.innerHTML = `
+    article.textContent = `
       <img src="${event.image}" alt="${event.title}" class="photo" />
     `;
 

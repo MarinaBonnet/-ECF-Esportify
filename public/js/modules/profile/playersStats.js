@@ -34,7 +34,7 @@ export function initPlayerStats() {
     .then((res) => res.json())
     .then((data) => {
       if (data.error) {
-        grid.innerHTML = `<p class="error">Impossible de charger les stats</p>`;
+        grid.textContent = `<p class="error">Impossible de charger les stats</p>`;
         return;
       }
 
@@ -50,7 +50,7 @@ export function initPlayerStats() {
           : "0";
       const badge = getBadge(ratio);
 
-      grid.innerHTML = `
+      grid.textContent = `
         <div class="stats-card"><h4>Matchs joués</h4><p class="stat" data-value="${matchs_joues}">0</p></div>
         <div class="stats-card"><h4>Matchs gagnés</h4><p class="stat" data-value="${matchs_gagnes}">0</p></div>
         <div class="stats-card"><h4>Ratio de victoire</h4><p>${ratio}% ${badge}</p></div>
@@ -64,7 +64,7 @@ export function initPlayerStats() {
     })
     .catch((err) => {
       console.error("Erreur API stats :", err);
-      grid.innerHTML = `<p class="error">Erreur de connexion au serveur</p>`;
+      grid.textContent = `<p class="error">Erreur de connexion au serveur</p>`;
     });
 }
 
@@ -77,11 +77,11 @@ export function initScoreTracker() {
     .then((res) => res.json())
     .then((data) => {
       if (!Array.isArray(data)) {
-        container.innerHTML = `<p class="error">Impossible de charger le classement</p>`;
+        container.textContent = `<p class="error">Impossible de charger le classement</p>`;
         return;
       }
 
-      container.innerHTML = "";
+      container.textContent = "";
       data.sort((a, b) => {
         const ratioA = a.matchs_joues ? a.matchs_gagnes / a.matchs_joues : 0;
         const ratioB = b.matchs_joues ? b.matchs_gagnes / b.matchs_joues : 0;
@@ -110,6 +110,6 @@ export function initScoreTracker() {
     })
     .catch((err) => {
       console.error("Erreur API classement :", err);
-      container.innerHTML = `<p class="error">Erreur de connexion au serveur</p>`;
+      container.textContent = `<p class="error">Erreur de connexion au serveur</p>`;
     });
 }
